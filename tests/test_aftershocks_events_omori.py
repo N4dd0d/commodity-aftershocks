@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from aftershocks import events, omori
+from commodity_vol import events, omori
 
 
 def test_ex_ante_sigma_has_no_lookahead():

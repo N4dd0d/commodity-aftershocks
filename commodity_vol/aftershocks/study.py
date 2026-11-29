@@ -3,10 +3,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from ..events import market_events
+from ..omori import calendar_bootstrap, fit_decay, shock_profile
 from . import etas, volatility
-from .events import market_events
 from .forecast import etas_events
-from .omori import calendar_bootstrap, fit_decay, shock_profile
 
 
 def _events(returns: pd.DataFrame, members: list[str]):
@@ -58,6 +58,7 @@ def aftershock_table(
                 "c": fit.c,
                 "exp_tau": fit.tau,
                 "dnll_power_minus_exp": fit.delta_nll,
+                "daic_power_minus_exp": fit.delta_aic,
                 "share_boot_power_better": float(np.mean(boot[:, 1] < 0)),
             }
             for m in null_models:

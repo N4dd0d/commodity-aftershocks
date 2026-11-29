@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy import optimize
 
-from aftershocks import etas
+from commodity_vol.aftershocks import etas
 
 
 @pytest.fixture(scope="module")

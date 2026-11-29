@@ -60,6 +60,10 @@ def shock_profile(
     return prof
 
 
+POWER_PARAMS = 3
+EXP_PARAMS = 2
+
+
 @dataclass(frozen=True)
 class DecayFit:
     p: float
@@ -72,6 +76,11 @@ class DecayFit:
     @property
     def delta_nll(self) -> float:
         return self.nll_power - self.nll_exp
+
+    @property
+    def delta_aic(self) -> float:
+        """AIC of the power law minus AIC of the exponential: three free parameters (K, c, p) against two (A, T)."""
+        return 2.0 * self.delta_nll + 2.0 * (POWER_PARAMS - EXP_PARAMS)
 
 
 def _poisson_nll(mu: np.ndarray, counts: np.ndarray) -> float:

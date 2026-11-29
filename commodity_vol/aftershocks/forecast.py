@@ -5,10 +5,10 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-from scipy import stats
 
+from ..events import ex_ante_sigma
+from ..stats import newey_west_t, refit_dates
 from . import etas, volatility
-from .events import ex_ante_sigma
 
 
 @dataclass(frozen=True)
@@ -44,15 +44,6 @@ def rolling_sigma(r: np.ndarray, window: int, step: int) -> tuple[np.ndarray, np
         mu[s:e] = params["mu"] / volatility.SCALE
         nu[s:e] = params["nu"]
     return sigma, mu, nu
-
-
-def refit_dates(index: pd.DatetimeIndex, first: str, years: int) -> list[pd.Timestamp]:
-    out = []
-    d = pd.Timestamp(first)
-    while d <= index[-1]:
-        out.append(d)
-        d = d + pd.DateOffset(years=years)
-    return out
 
 
 def _logit(p: np.ndarray) -> np.ndarray:
@@ -169,17 +160,6 @@ def walk_forward(returns: pd.DataFrame, cfg: Settings = Settings(), log=print) -
 def log_loss(y: np.ndarray, p: np.ndarray) -> np.ndarray:
     p = np.clip(p, 1e-9, 1 - 1e-9)
     return -(y * np.log(p) + (1 - y) * np.log(1 - p))
-
-
-def newey_west_t(d: np.ndarray, lags: int) -> tuple[float, float]:
-    d = np.asarray(d, float)
-    n = len(d)
-    u = d - d.mean()
-    s = u @ u / n
-    for lag in range(1, lags + 1):
-        s += 2.0 * (1.0 - lag / (lags + 1.0)) * (u[lag:] @ u[:-lag]) / n
-    t = d.mean() / np.sqrt(s / n)
-    return float(t), float(2.0 * stats.norm.sf(abs(t)))
 
 
 def evaluate(pred: pd.DataFrame, groups: dict[str, list[str]], lags: int = 10) -> pd.DataFrame:

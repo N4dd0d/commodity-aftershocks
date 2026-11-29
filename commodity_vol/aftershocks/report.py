@@ -9,18 +9,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-INK = "#1f2933"
-MUTED = "#7b8794"
+from ..plotting import INK, style
+
 SERIES = ("#2f6fae", "#c2571a", "#3a8f5c", "#8a5fbf", "#b8860b")
-
-
-def _style(ax):
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    ax.spines["left"].set_color(MUTED)
-    ax.spines["bottom"].set_color(MUTED)
-    ax.tick_params(colors=INK, labelsize=9)
-    ax.grid(alpha=0.25, linewidth=0.6)
 
 
 def plot_profiles(curves: pd.DataFrame, table: pd.DataFrame, path: Path, group: str = "all") -> None:
@@ -37,7 +28,7 @@ def plot_profiles(curves: pd.DataFrame, table: pd.DataFrame, path: Path, group: 
         row = table[(table.group == group) & (table.side == side)].iloc[0]
         ax.set_title(f"{side} main shocks, {group} (n={int(row.main_shocks)}, p={row.p:.2f})", fontsize=10, color=INK)
         ax.set_xlabel("trading days after main shock", fontsize=9)
-        _style(ax)
+        style(ax)
     axes[0].set_ylabel("rate above pre-shock baseline", fontsize=9)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
@@ -55,7 +46,7 @@ def plot_calibration(calib: pd.DataFrame, path: Path) -> None:
         ax.plot(sub.bucket + 1, 100 * sub.p_etas, "^-", color=SERIES[1], label="baseline + ETAS excitation")
         ax.set_title(model, fontsize=10, color=INK)
         ax.set_xlabel("decile of ETAS excitation", fontsize=9)
-        _style(ax)
+        style(ax)
     axes[0].set_ylabel("next-day |z| > 2.5 frequency, %", fontsize=9)
     axes[0].legend(fontsize=8, frameon=False)
     fig.tight_layout()
@@ -69,7 +60,7 @@ def plot_etas_path(etas_table: pd.DataFrame, path: Path) -> None:
     for ax, col, label in zip(axes, ("p", "c", "branching"), ("Omori exponent p", "Omori offset c (days)", "branching ratio")):
         ax.plot(x, etas_table[col], "o-", color=SERIES[0])
         ax.set_title(label, fontsize=10, color=INK)
-        _style(ax)
+        style(ax)
     fig.autofmt_xdate()
     fig.tight_layout()
     fig.savefig(path, dpi=150)
@@ -96,7 +87,7 @@ def write_summary(out: Path, aftershocks: pd.DataFrame | None, etas_full: pd.Dat
     parts = ["# Results\n"]
     if aftershocks is not None:
         parts.append("## Aftershock decay\n")
-        cols = [c for c in ["side", "group", "main_shocks", "p", "p_lo", "p_hi", "exp_tau", "dnll_power_minus_exp", "gjr_null_p", "gjr_null_dnll", "gjr_null_share_dnll_below_data", "figarch_null_p", "figarch_null_dnll", "figarch_null_share_dnll_below_data"] if c in aftershocks]
+        cols = [c for c in ["side", "group", "main_shocks", "p", "p_lo", "p_hi", "exp_tau", "dnll_power_minus_exp", "daic_power_minus_exp", "gjr_null_p", "gjr_null_dnll", "gjr_null_share_dnll_below_data", "figarch_null_p", "figarch_null_dnll", "figarch_null_share_dnll_below_data"] if c in aftershocks]
         parts.append(markdown(aftershocks, cols, 2) + "\n")
         cols = [c for c in ["side", "group", "baseline_rate", "excess_day1_20", "gjr_null_excess_day1_20", "gjr_null_share_early_above_data", "figarch_null_excess_day1_20", "figarch_null_share_early_above_data"] if c in aftershocks]
         parts.append(markdown(aftershocks, cols, 4) + "\n")

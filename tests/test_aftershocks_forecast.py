@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
 
-from aftershocks import data, forecast, volatility
+from commodity_vol import data
+from commodity_vol.aftershocks import forecast, volatility
 
 
 def test_tail_probability_matches_simulation():

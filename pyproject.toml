@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "commodity-aftershocks"
+name = "commodity-vol"
 version = "0.1.0"
-description = "Omori-law aftershocks and pooled ETAS forecasts of extreme moves in commodity futures"
+description = "Aftershocks, jump GARCH and self-exciting jumps in commodity futures volatility"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0",
@@ -21,17 +21,17 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-aftershocks = "aftershocks.cli:main"
+cvol = "commodity_vol.cli:main"
 
 [tool.setuptools]
-packages = ["aftershocks"]
+packages = ["commodity_vol", "commodity_vol.aftershocks", "commodity_vol.jump", "commodity_vol.arji"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.ruff]
-line-length = 160
+line-length = 180
 target-version = "py311"
 
 [tool.ruff.lint]
