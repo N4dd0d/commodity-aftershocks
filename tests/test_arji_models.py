@@ -118,3 +118,28 @@ def test_nested_fits_never_below_smaller_model():
     assert fits["jump_split"].loglik >= fits["jump_equal"].loglik - 1e-6
     assert fits["arji_split"].loglik >= fits["jump_split"].loglik - 1e-6
     assert fits["arji_equal"].loglik >= fits["jump_equal"].loglik - 1e-6
+
+
+def test_filter_feeds_the_demeaned_return_into_both_channels():
+    """The filter must update the variance with the same shock that the simulator uses, r - mu."""
+    import math
+
+    from commodity_vol import filters
+
+    p = dict(mu=0.03, omega=0.05, alpha=0.04, gamma=0.03, beta=0.9, nu=0.0, pbar=0.08, m=-0.6, s=2.0, rho=0.6, aj=0.1, gj=0.05, prho=0.9, pg=0.3)
+    r, _ = filters.simulate(400, p["mu"], p["omega"], p["alpha"], p["gamma"], p["beta"], p["nu"], p["pbar"], p["m"], p["s"], p["rho"], p["aj"], p["gj"], p["prho"], p["pg"], False, 1.5, 0, 3)
+    ll, h, w, eps, pis = filters.run(r, p["mu"], p["omega"], p["alpha"], p["gamma"], p["beta"], p["nu"], p["pbar"], p["m"], p["s"], p["rho"], p["aj"], p["gj"], p["prho"], p["pg"], False, 1.5)
+    hc, hj, pi = 1.5, 0.0, p["pbar"]
+    sj = math.sqrt(1 + p["s"] ** 2)
+    for t in range(len(r)):
+        assert h[t] == pytest.approx(hc + hj, rel=1e-10)
+        e = r[t] - p["mu"]
+        u = e / math.sqrt(hc + hj) + pi * p["m"]
+        a = (1 - pi) * math.exp(-0.5 * u * u)
+        b = pi * math.exp(-0.5 * ((u - p["m"]) / sj) ** 2) / sj
+        wt = b / (a + b)
+        assert eps[t] == pytest.approx(e, rel=1e-12)
+        neg = 1.0 if e < 0 else 0.0
+        hc = p["omega"] + p["beta"] * hc + (p["alpha"] + p["gamma"] * neg) * (1 - wt) * e * e
+        hj = p["rho"] * hj + (p["aj"] + p["gj"] * neg) * wt * e * e
+        pi = (1 - p["prho"]) * p["pbar"] + (p["prho"] - p["pg"]) * pi + p["pg"] * wt

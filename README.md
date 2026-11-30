@@ -313,18 +313,18 @@ ends below the smaller one.
 |---|---|---|
 | jump probability `pi` (median) | 0.15 | 0.15 |
 | jump size sd relative to diffusion, `sqrt(1 + s^2)` (median) | 1.93 | |
-| half-life of the diffusion channel (median, days) | 57 | 61 |
+| half-life of the diffusion channel (median, days) | 55 | 59 |
 | half-life of the jump channel (median, days) | 2.6 | 2.4 |
-| LR split vs one channel (sum, 3 df per market) | 1586 | 1060 |
+| LR split vs one channel (sum, 3 df per market) | 1577 | 1059 |
 | markets where split beats one channel at 5% | 32 / 33 | 20 / 21 |
-| log-likelihood gain of split over GJR-t (sum) | 768 | 388 |
+| log-likelihood gain of split over GJR-t (sum) | 775 | 393 |
 | markets with the best BIC: split / GJR-t / other | 17 / 13 / 3 | 9 / 10 / 2 |
 
 - The separate channel is supported almost everywhere: the likelihood ratio rejects the single channel in 32 of 33
-  markets (the exception is ethanol, `LR = 1.7`), and in every sector.
+  markets (the exception is ethanol, `LR = 1.6`), and in every sector.
 - The jump channel is not weak but short. Its loading is larger than the diffusion loading in 24 markets (median ratio
   1.3), but its persistence `rho` is about 0.77 against `beta + alpha` of about 0.99. For a 5-sigma drop in the median
-  market, conditional variance rises 190% the next day in the split model against 153% in GJR-t, but after 20 days the
+  market, conditional variance rises 181% the next day in the split model against 153% in GJR-t, but after 20 days the
   remaining rise is 55% against 134%. Over any horizon beyond a few days the jump feeds volatility much less.
 - Moves above about 4 conditional standard deviations are classified as jumps almost with certainty. Every
   declustered 4-sigma main shock is classified as a jump in 28 of 33 markets, and at least 88% in the others.
@@ -338,14 +338,14 @@ ends below the smaller one.
 
 | shocks | markets | data, days 1-20 | GJR-t | one channel | split | share split <= data | data, days 101-250 | GJR-t | one channel | split |
 |---|---|---|---|---|---|---|---|---|---|---|
-| down | all | 0.086 | 0.133 | 0.132 | 0.091 | 0.25 | 0.035 | 0.071 | 0.068 | 0.052 |
-| down | no daily limits | 0.086 | 0.123 | 0.124 | 0.083 | 0.70 | 0.038 | 0.065 | 0.063 | 0.046 |
-| up | all | 0.098 | 0.150 | 0.152 | 0.112 | 0.05 | 0.049 | 0.075 | 0.077 | 0.059 |
-| up | no daily limits | 0.097 | 0.142 | 0.136 | 0.106 | 0.25 | 0.054 | 0.073 | 0.069 | 0.054 |
+| down | all | 0.086 | 0.133 | 0.132 | 0.089 | 0.25 | 0.035 | 0.071 | 0.068 | 0.051 |
+| down | no daily limits | 0.086 | 0.123 | 0.123 | 0.081 | 0.72 | 0.038 | 0.065 | 0.062 | 0.046 |
+| up | all | 0.098 | 0.150 | 0.152 | 0.111 | 0.10 | 0.049 | 0.075 | 0.077 | 0.060 |
+| up | no daily limits | 0.097 | 0.142 | 0.138 | 0.106 | 0.23 | 0.054 | 0.073 | 0.071 | 0.056 |
 
 - None of the 40 simulated GJR-t or one-channel panels has as few early aftershocks as the data. The split model lands
   on the data: its median early excess is within 0.015 of the observed value, and the data are inside or at the edge
-  of its simulated distribution in every pooled row (share 0.05-0.70).
+  of its simulated distribution in every pooled row (share 0.10-0.72).
 - Adding jumps alone does not help: the one-channel jump model is as far from the data as GJR-t. What matters is that
   the jump part of a large move decays quickly.
 - Late aftershocks (5-12 months) also move most of the way towards the data, but after downside shocks the split model
@@ -358,21 +358,21 @@ Walk-forward 1995-2026, 222,731 market-days:
 
 | model | log score | DM t vs split | QLIKE | DM t vs split |
 |---|---|---|---|---|
-| GJR normal | -6.4741 | 17.5 | -7.3104 | 3.5 |
-| GJR-t | -6.4550 | 3.3 | -7.3099 | 4.4 |
-| jump, one channel | -6.4559 | 7.8 | -7.3099 | 4.5 |
-| **jump, split channels** | **-6.4540** | | **-7.3130** | |
+| GJR normal | -6.4741 | 17.5 | -7.3104 | 3.4 |
+| GJR-t | -6.4550 | 3.2 | -7.3099 | 4.3 |
+| jump, one channel | -6.4558 | 7.4 | -7.3100 | 4.1 |
+| **jump, split channels** | **-6.4540** | | **-7.3129** | |
 
 | | log score GJR-t | log score split | QLIKE GJR-t | QLIKE split |
 |---|---|---|---|---|
-| 20 days after a 4-sigma move (9,096 obs) | -6.6820 | -6.6748 | -6.8017 | -6.8281 |
-| all other days (213,635 obs) | -6.4453 | -6.4446 | -7.3315 | -7.3337 |
+| 20 days after a 4-sigma move (9,096 obs) | -6.6820 | -6.6748 | -6.8017 | -6.8280 |
+| all other days (213,635 obs) | -6.4453 | -6.4446 | -7.3315 | -7.3336 |
 
 - The split model has the best predictive density and the best variance forecast overall, with Diebold-Mariano
   statistics between 3 and 18 against all alternatives.
 - The gain is concentrated where the model differs: in the 20 days after a large move the log score improves by 0.0072
   per observation and QLIKE by 0.026, against 0.0007 and 0.002 on other days.
-- By sector, the split model beats GJR-t on QLIKE in every sector except livestock (t 1.0) and energy (t 0.7), and on
+- By sector, the split model beats GJR-t on QLIKE in every sector except livestock (t -0.3) and energy (t 0.8), and on
   the log score in energy, grains and the pooled panel; in metals, livestock and softs the log-score difference to
   GJR-t is not significant. Student t tails are still a strong competitor for the density.
 
@@ -466,27 +466,27 @@ comes from resampling markets with their draws.
 
 | | all 33 markets | no daily limits (21) |
 |---|---|---|
-| long-run jump probability `pi_bar` (median) | 0.145 | 0.136 |
-| jump probability the day after a sure jump (median) | 0.30 | 0.24 |
-| 99th percentile of the filtered `pi_t` (median market) | 0.37 | 0.32 |
-| LR self-exciting vs constant (sum) | 886 | 408 |
-| markets above the bootstrap 95% critical value (5.2, 90% interval 3.6-6.2) | 28 / 33 | 16 / 21 |
+| long-run jump probability `pi_bar` (median) | 0.144 | 0.123 |
+| jump probability the day after a sure jump (median) | 0.28 | 0.23 |
+| 99th percentile of the filtered `pi_t` (median market) | 0.38 | 0.34 |
+| LR self-exciting vs constant (sum) | 956 | 415 |
+| markets above the bootstrap 95% critical value (4.7, 90% interval 3.4-6.2) | 29 / 33 | 17 / 21 |
 | markets above the upper end of that interval (6.2) | 25 / 33 | 13 / 21 |
-| mean LR under the bootstrap null, summed over markets | 34 | 20 |
-| log-likelihood gain of `arji_split` over GJR-t (sum) | 1211 | 593 |
-| best BIC: `arji_split` / `jump_split` / GJR-t / other | 12 / 7 / 8 / 6 | 6 / 5 / 8 / 2 |
+| mean LR under the bootstrap null, summed over markets | 36 | 23 |
+| log-likelihood gain of `arji_split` over GJR-t (sum) | 1253 | 600 |
+| best BIC: `arji_split` / `jump_split` / GJR-t / other | 11 / 7 / 8 / 7 | 6 / 5 / 8 / 2 |
 
-- The bootstrap null (198 draws, 6 per market) is tighter than chi-squared(2): its 95% quantile is 5.2 instead of 6.0,
-  with a 90% interval of 3.6-6.2 from resampling markets, and half of the simulated likelihood ratios are below 0.03.
-  Against it the constant jump probability is rejected in 28 of 33 markets. The exceptions are ethanol, gold, iron
-  ore, sugar No. 11 and robusta coffee; Brent, gasoline and palladium lie inside the interval of the critical value.
-- In the median market a jump doubles the jump probability the next day (from 0.15 to 0.30). Two kinds of dynamics
-  appear. In 23 markets the half-life of the extra probability is below 30 days (median 4 days), which is short-lived
-  self-excitation, for example WTI, Brent, corn, platinum and the wheats. In the other 10 markets `phi` is close to 1
-  and the probability moves slowly between calm and turbulent years (natural gas, silver, coffee, cocoa, white sugar,
-  soybean oil, cotton, lean hogs and feeder cattle). There the "self-excitation" is closer to a slowly changing jump
+- The bootstrap null (198 draws, 6 per market) is tighter than chi-squared(2): its 95% quantile is 4.7 instead of 6.0,
+  with a 90% interval of 3.4-6.2 from resampling markets, and the median simulated likelihood ratio is 0.04.
+  Against it the constant jump probability is rejected in 29 of 33 markets. The exceptions are gold, iron ore,
+  sugar No. 11 and robusta coffee; Brent, gasoline, ethanol and palladium lie inside the interval of the critical value.
+- In the median market a jump almost doubles the jump probability the next day (from 0.14 to 0.28). Two kinds of
+  dynamics appear. In 21 markets the half-life of the extra probability is below 30 days (median 5 days), which is
+  short-lived self-excitation, for example WTI, Brent, corn, platinum and the wheats. In the other 12 markets `phi` is
+  close to 1 and the probability moves slowly between calm and turbulent years (gasoil, ethanol, natural gas, silver,
+  arabica and robusta coffee, cocoa, white sugar, soybean oil, cotton, lean hogs and feeder cattle). There the "self-excitation" is closer to a slowly changing jump
   regime.
-- The separate variance channel remains strongly supported once the probability is dynamic (LR 1734 summed over
+- The separate variance channel remains strongly supported once the probability is dynamic (LR 1637 summed over
   markets), so the two extensions capture different things.
 
 #### 2. Clustering improves, aftershocks stay right, but jumps still cluster more than any model
@@ -495,20 +495,20 @@ comes from resampling markets with their draws.
 
 | all 33 markets | data | GJR-t | constant probability | self-exciting probability |
 |---|---|---|---|---|
-| clustering of 3-sigma days | 4.26 | 3.26 | 2.95 | 3.47 |
-| clustering of 4-sigma days | 9.81 | 6.84 | 6.80 | 7.65 |
-| aftershocks, days 1-20 after a 4-sigma drop | 0.086 | 0.133 | 0.091 | 0.089 |
-| aftershocks, days 101-250 after a 4-sigma drop | 0.035 | 0.071 | 0.052 | 0.045 |
-| aftershocks, days 1-20 after a 4-sigma rise | 0.098 | 0.150 | 0.112 | 0.110 |
+| clustering of 3-sigma days | 4.26 | 3.26 | 2.94 | 3.39 |
+| clustering of 4-sigma days | 9.81 | 6.84 | 6.62 | 7.58 |
+| aftershocks, days 1-20 after a 4-sigma drop | 0.086 | 0.133 | 0.089 | 0.085 |
+| aftershocks, days 101-250 after a 4-sigma drop | 0.035 | 0.071 | 0.051 | 0.044 |
+| aftershocks, days 1-20 after a 4-sigma rise | 0.098 | 0.150 | 0.111 | 0.111 |
 
 - A 3-sigma day makes another 3-sigma day within a week 4.3 times more likely than usual. The constant-probability
-  jump model clusters extreme days even less than GJR-t (2.95), because it moves part of the tail into jumps that
-  arrive independently. The self-exciting probability restores and exceeds the GJR-t level (3.47), but no
+  jump model clusters extreme days even less than GJR-t (2.94), because it moves part of the tail into jumps that
+  arrive independently. The self-exciting probability restores and exceeds the GJR-t level (3.39), but no
   simulated panel of any model reaches the observed clustering of 3-sigma days in the pooled panel.
 - The self-exciting model keeps the good aftershock fit of part 2 in the first 20 days and moves late
-  aftershocks closer to the data (0.045 against 0.052; data 0.035).
+  aftershocks closer to the data (0.044 against 0.051; data 0.035).
 - Livestock is an outlier (4-sigma clustering ratio 78 in the data): locked-limit days spread one move over several
-  sessions. Without the limit markets the clustering ratios are 3.79 (data), 3.10 (GJR-t), 2.73 (constant) and 3.38
+  sessions. Without the limit markets the clustering ratios are 3.79 (data), 3.10 (GJR-t), 2.75 (constant) and 3.35
   (self-exciting).
 
 #### 3. Out of sample the self-exciting probability does not help
@@ -517,22 +517,22 @@ Walk-forward 1995-2026, 222,731 market-days; extreme day = `|r_t| > 3 sigma_t` (
 
 | model | log score | DM t | QLIKE | DM t | P(extreme) mean | log loss of P(extreme) | DM t |
 |---|---|---|---|---|---|---|---|
-| GJR-t | -6.45499 | 2.27 | -7.30989 | 3.83 | 1.07% | 0.05454 | -0.85 |
-| jump, constant probability | **-6.45401** | -0.63 | -7.31301 | 0.31 | 1.14% | 0.05470 | 0.49 |
-| jump, self-exciting, one channel | -6.45575 | 4.94 | -7.31141 | 2.30 | 1.17% | 0.05462 | -0.30 |
-| jump, self-exciting, separate channel | -6.45415 | | **-7.31317** | | 1.14% | 0.05465 | |
+| GJR-t | -6.45499 | 2.13 | -7.30989 | 4.51 | 1.07% | 0.05454 | -0.27 |
+| jump, constant probability | **-6.45403** | -0.58 | -7.31291 | 1.48 | 1.14% | 0.05471 | 1.41 |
+| jump, self-exciting, one channel | -6.45561 | 4.96 | -7.31163 | 2.93 | 1.16% | 0.05461 | 0.44 |
+| jump, self-exciting, separate channel | -6.45418 | | **-7.31368** | | 1.14% | 0.05457 | |
 
 | 20 days after a 4-sigma move (9,096 obs) | log score | QLIKE | P(extreme) mean | log loss of P(extreme) |
 |---|---|---|---|---|
 | GJR-t | -6.68202 | -6.80166 | 2.39% | 0.08833 |
-| jump, constant probability | **-6.67476** | **-6.82809** | 1.96% | **0.08691** |
-| jump, self-exciting, separate channel | -6.67793 | -6.82689 | 2.01% | 0.08823 |
+| jump, constant probability | **-6.67482** | **-6.82795** | 1.96% | **0.08686** |
+| jump, self-exciting, separate channel | -6.67838 | -6.82635 | 1.98% | 0.08815 |
 | observed rate of extreme days | | | 1.88% | |
 
 - The self-exciting model is not better than the constant-probability model: the log score is marginally worse
-  (DM t = -0.63), QLIKE marginally better (t = 0.31), and the extreme-day forecast is no better (t = 0.49 in favour of
+  (DM t = -0.58), QLIKE marginally better (t = 1.48), and the extreme-day forecast is no better (t = 1.41 in favour of
   the self-exciting model, not significant). In metals and in the markets without daily limits the constant model is
-  significantly better on the log score (t = -3.1 and -2.5).
+  significantly better on the log score (t = -3.5 and -2.4).
 - Both separate-channel models still beat GJR-t on the log score and QLIKE, while the one-channel self-exciting model
   has the worst log score of all four. The separate variance channel is what carries the out-of-sample gain; the dynamic jump
   probability adds in-sample fit that does not survive refitting.
@@ -540,12 +540,12 @@ Walk-forward 1995-2026, 222,731 market-days; extreme day = `|r_t| > 3 sigma_t` (
   better calibrated (predicted 1.96% vs observed 1.88%) and has the lowest log loss. GJR-t overpredicts extreme days
   after large moves (2.39%), which is the aftershock overreaction of part 1 seen in a forecast.
 - GJR-t has the lowest extreme-day log loss overall, although the difference to the self-exciting model is not
-  significant (t = -0.85). Unconditional calibration matters here: the jump models overpredict the rate of extreme days
-  by 13-15%, GJR-t by 6%.
+  significant (t = -0.27). Unconditional calibration matters here: the jump models overpredict the rate of extreme days
+  by 12-15%, GJR-t by 6%.
 
 In short: jump clustering in commodity futures is statistically clear in sample and helps reproduce the clustering of
-extreme days, but with daily data it is too weak, too unstable across refits (in 7 markets the persistence `phi`
-switches between fast and slow decay from one refit to the next) and too much absorbed by the variance channels to forecast better
+extreme days, but with daily data it is too weak, too unstable across refits (in 12 markets the half-life of the extra
+jump probability is below 30 days in some refits and above it in others) and too much absorbed by the variance channels to forecast better
 than a constant jump probability. This matches Prokopczuk, Symeonidis and Wese Simen (2016), who find strong evidence
 of jumps in energy futures but no forecasting gain from modelling them explicitly, and contrasts with the strong
 in-sample support for time-varying intensities in Chan and Maheu (2002) and Christoffersen, Jacobs and Ornthanalai
@@ -559,7 +559,7 @@ in-sample support for time-varying intensities in Chan and Maheu (2002) and Chri
   (as in Christoffersen, Jacobs and Ornthanalai 2012) or to jumps in other markets (mutually exciting jumps as in
   Aït-Sahalia, Cacho-Diaz and Laeven 2015), which is where cross-commodity contagion would show up.
 - In four markets (soybean oil, lean hogs, feeder cattle, cotton) the long-run jump probability reaches its bound of 0.5, so the "jump" component works as a second
-  volatility regime. The slow-moving jump probabilities of ten markets also behave more like regimes than like
+  volatility regime. The slow-moving jump probabilities of twelve markets also behave more like regimes than like
   self-excitation.
 - The bootstrap null uses six draws per market (198 in total) and assumes the null distribution is similar across
   markets; the interval of the critical value (3.6-6.2) shows how much that choice matters for borderline markets.

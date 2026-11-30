@@ -53,7 +53,7 @@ def run(r, mu, omega, alpha, gamma, beta, nu, pbar, m, s, rho, aj, gj, prho, pg,
             u = e / sd + pi * m
             lse, wt = _posterior(u, pi, m, sj)
             ll[t] = lse - LOG_SQRT_2PI - 0.5 * math.log(ht)
-            et = e - pi * m * sd
+            et = e
         elif student:
             ll[t] = _t_logpdf(e, ht, nu)
             wt = 0.0
