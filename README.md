@@ -175,7 +175,11 @@ differences across markets (Newey-West, 10 lags), which handles cross-market dep
   about 0.05) and is still 0.035-0.054 above it five to twelve months later. The decay is much closer to a power law than to an exponential:
   `dNLL` is between -27 and -79, and the bootstrap keeps the power law ahead in every resample of the pooled panel.
 - The exponent is small (`p` about 0.2-0.3, well below the `p` about 1 of earthquakes and of the Lillo-Mantegna results
-  for equity indices), so the memory is long and the curve is flat after the first weeks.
+  for equity indices), so the memory is long and the curve is flat after the first weeks. The equity evidence comes
+  from intraday data: Weber et al. (2007) find Omori decay with an exponent near 1 after crashes and on all scales,
+  and Petersen et al. (2010) relate the decay to the size of 219 volatility shocks in 531 US stocks at one-minute
+  resolution. Daily commodity data measure the slow tail of that relaxation, weeks to months after the shock, where
+  a flatter curve is what a long-memory volatility process implies.
 - GJR-GARCH produces a curve that is closer to exponential than the data (share 0.00 in three of four rows), but
   FIGARCH reproduces the shape: its simulated `dNLL` is as negative as in the data. The power-law shape is what a long
   memory volatility model already implies.
@@ -574,6 +578,10 @@ in-sample support for time-varying intensities in Chan and Maheu (2002) and Chri
 - Ogata Y. (1988), Statistical models for earthquake occurrences and residual analysis for point processes, JASA 83.
 - Lillo F., Mantegna R. N. (2003), Power-law relaxation in a complex system: Omori law after a financial market crash,
   Physical Review E 68.
+- Weber P., Wang F., Vodenska-Chitkushev I., Havlin S., Stanley H. E. (2007), Relation between volatility
+  correlations in financial markets and Omori processes occurring on all scales, Physical Review E 76, 016109.
+- Petersen A. M., Wang F., Havlin S., Stanley H. E. (2010), Market dynamics immediately before and after financial
+  shocks: quantifying the Omori, productivity, and Bath laws, Physical Review E 82, 036114.
 - Ferro C., Segers J. (2003), Inference for clusters of extreme values, JRSS B 65.
 - Baillie R., Bollerslev T., Mikkelsen H. O. (1996), Fractionally integrated GARCH, Journal of Econometrics 74.
 - Glosten L., Jagannathan R., Runkle D. (1993), On the relation between the expected value and the volatility of the
